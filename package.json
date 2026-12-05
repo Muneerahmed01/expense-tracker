@@ -1,0 +1,21 @@
+{
+  "name": "personal-expense-tracker",
+  "version": "1.0.0",
+  "description": "Personal Expense Tracker - Lab 05 Integration Testing",
+  "scripts": {
+    "test": "jest --verbose"
+  },
+  "jest": {
+    "testMatch": [
+      "**/tests/**/*.test.js"
+    ],
+    "testPathIgnorePatterns": [
+      "/node_modules/",
+      "/backend/",
+      "/pharmacy-project/"
+    ]
+  },
+  "devDependencies": {
+    "jest": "^29.7.0"
+  }
+}

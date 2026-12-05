@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cart - HealthPlus</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/store.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <span>➕ HealthPlus</span>
+            </a>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="#" id="logout-btn" class="nav-link">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="cart-container">
+        <h2>Your Shopping Cart</h2>
+        <div class="cart-card" id="cart-content">
+            <!-- Cart items render here -->
+        </div>
+
+        <div class="prescription-upload-area hidden" id="rx-upload-area">
+            <h4>Prescription Required</h4>
+            <p class="text-secondary mb-4">Some items in your cart require a valid doctor's prescription.</p>
+            <input type="file" id="rx-file" class="form-control mb-4" accept=".jpg,.jpeg,.png,.pdf">
+        </div>
+
+        <div class="cart-summary">
+            <h3 class="mb-4">Total: $<span id="cart-total">0.00</span></h3>
+            <div class="form-group" style="text-align: left; max-width: 400px; margin-left: auto;">
+                <label class="form-label">Shipping Address</label>
+                <textarea id="shipping-address" class="form-control" rows="2" required></textarea>
+            </div>
+            <div class="form-group" style="text-align: left; max-width: 400px; margin-left: auto;">
+                <label class="form-label">Phone Number</label>
+                <input type="text" id="phone" class="form-control" required>
+            </div>
+            <button class="btn btn-primary mt-4" id="checkout-btn" style="width: 100%; max-width: 400px;">Proceed to Checkout</button>
+        </div>
+    </main>
+
+    <div id="toast"></div>
+
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            if (!auth.checkAuth()) return;
+            renderCart();
+        });
+
+        function renderCart() {
+            const container = document.getElementById('cart-content');
+            let total = 0;
+            let requiresRx = false;
+            
+            container.innerHTML = '';
+            
+            if (cart.length === 0) {
+                container.innerHTML = '<p class="text-center">Your cart is empty.</p>';
+                document.getElementById('checkout-btn').disabled = true;
+                return;
+            }
+
+            cart.forEach((item, index) => {
+                total += item.product.price * item.quantity;
+                if (item.product.requiresPrescription) requiresRx = true;
+                
+                const div = document.createElement('div');
+                div.className = 'cart-item';
+                div.innerHTML = `
+                    <div class="cart-item-info">
+                        <h4>${item.product.name} ${item.product.requiresPrescription ? '<span class="badge badge-pending">Rx</span>' : ''}</h4>
+                        <p class="text-secondary">$${item.product.price.toFixed(2)}</p>
+                    </div>
+                    <div class="cart-item-actions">
+                        <button class="qty-btn" onclick="updateQty(${index}, -1)">-</button>
+                        <span>${item.quantity}</span>
+                        <button class="qty-btn" onclick="updateQty(${index}, 1)">+</button>
+                        <button class="btn btn-outline btn-sm text-danger border-0" onclick="removeItem(${index})">🗑️</button>
+                    </div>
+                `;
+                container.appendChild(div);
+            });
+
+            document.getElementById('cart-total').textContent = total.toFixed(2);
+            
+            if (requiresRx) {
+                document.getElementById('rx-upload-area').classList.remove('hidden');
+            } else {
+                document.getElementById('rx-upload-area').classList.add('hidden');
+            }
+        }
+
+        function updateQty(index, change) {
+            const item = cart[index];
+            const newQty = item.quantity + change;
+            
+            if (newQty > 0 && newQty <= item.product.stock) {
+                item.quantity = newQty;
+                saveCart();
+            }
+        }
+
+        function removeItem(index) {
+            cart.splice(index, 1);
+            saveCart();
+        }
+
+        function saveCart() {
+            localStorage.setItem('cart', JSON.stringify(cart));
+            renderCart();
+        }
+
+        document.getElementById('checkout-btn').addEventListener('click', async () => {
+            const address = document.getElementById('shipping-address').value;
+            const phone = document.getElementById('phone').value;
+            const rxFile = document.getElementById('rx-file').files[0];
+            const requiresRx = cart.some(i => i.product.requiresPrescription);
+
+            if (!address || !phone) {
+                api.showToast('Please provide shipping address and phone', 'error');
+                return;
+            }
+
+            if (requiresRx && !rxFile) {
+                api.showToast('Prescription upload is required', 'error');
+                return;
+            }
+
+            try {
+                let rxId = null;
+                
+                if (requiresRx && rxFile) {
+                    const formData = new FormData();
+                    formData.append('image', rxFile);
+                    const rxRes = await api.request('/prescriptions', {
+                        method: 'POST',
+                        body: formData
+                    });
+                    rxId = rxRes._id;
+                }
+
+                const orderData = {
+                    items: cart.map(i => ({ product: i.product._id, quantity: i.quantity, price: i.product.price })),
+                    shippingAddress: address,
+                    phone: phone,
+                    prescriptionId: rxId
+                };
+
+                await api.request('/orders', {
+                    method: 'POST',
+                    body: JSON.stringify(orderData)
+                });
+
+                api.showToast('Order placed successfully!');
+                localStorage.removeItem('cart');
+                setTimeout(() => {
+                    window.location.href = 'index.html';
+                }, 2000);
+
+            } catch (error) {
+                // error handled by api
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Sign Up - Personal Expense Tracker</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav>
+    <a href="index.html">Home</a> |
+    <a href="login.html">Login</a> |
+    <a href="signup.html">Sign Up</a> |
+    <a href="dashboard.html">Dashboard</a> |
+    <a href="add-transaction.html">Add Transaction</a> |
+    <a href="transactions.html">Transactions</a>
+  </nav>
+
+  <hr>
+
+  <header>
+    <h1>Create an Account</h1>
+  </header>
+
+  <main>
+
+    <form id="signup-form" action="#" method="post">
+
+      <!-- Full Name -->
+      <label for="fullname">Full Name:</label><br>
+      <input type="text" id="fullname" name="fullname" placeholder="Enter your full name"><br><br>
+
+      <!-- Email -->
+      <label for="email">Email Address:</label><br>
+      <input type="email" id="email" name="email" placeholder="Enter your email"><br><br>
+
+      <!-- Password -->
+      <label for="password">Password:</label><br>
+      <input type="password" id="password" name="password" placeholder="Enter password (min 6 chars)"><br><br>
+
+      <!-- Confirm Password -->
+      <label for="confirm_password">Confirm Password:</label><br>
+      <input type="password" id="confirm_password" name="confirm_password" placeholder="Re-enter password"><br><br>
+
+      <!-- Gender -->
+      <label>Gender:</label><br>
+      <input type="radio" id="male" name="gender" value="male">
+      <label for="male">Male</label>
+      <input type="radio" id="female" name="gender" value="female">
+      <label for="female">Female</label>
+      <input type="radio" id="other" name="gender" value="other">
+      <label for="other">Other</label><br><br>
+
+      <!-- Date of Birth -->
+      <label for="dob">Date of Birth:</label><br>
+      <input type="date" id="dob" name="dob"><br><br>
+
+      <!-- Country -->
+      <label for="country">Country:</label><br>
+      <select id="country" name="country">
+        <option value="">-- Select Country --</option>
+        <option value="PK">Pakistan</option>
+        <option value="IN">India</option>
+        <option value="US">United States</option>
+        <option value="UK">United Kingdom</option>
+        <option value="UAE">United Arab Emirates</option>
+        <option value="SA">Saudi Arabia</option>
+        <option value="CA">Canada</option>
+        <option value="AU">Australia</option>
+        <option value="OTHER">Other</option>
+      </select><br><br>
+
+      <!-- Bio -->
+      <label for="bio">Additional Info (Optional):</label><br>
+      <textarea id="bio" name="bio" rows="4" cols="40" placeholder="Write something about yourself..."></textarea><br><br>
+
+      <!-- Terms -->
+      <input type="checkbox" id="terms" name="terms">
+      <label for="terms">I accept the Terms and Conditions</label><br><br>
+
+      <!-- Buttons -->
+      <button type="submit">Register</button>
+      <button type="reset">Clear</button>
+
+    </form>
+
+    <br>
+    <p>Already have an account? <a href="login.html">Login here</a></p>
+
+  </main>
+
+  <hr>
+
+  <footer>
+    <p>&copy; 2025 Personal Expense Tracker. All rights reserved.</p>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

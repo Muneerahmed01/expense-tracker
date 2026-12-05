@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Transaction History - Personal Expense Tracker</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav>
+    <a href="index.html">Home</a> |
+    <a href="dashboard.html">Dashboard</a> |
+    <a href="add-transaction.html">Add Transaction</a> |
+    <a href="transactions.html">Transactions</a> |
+    <a href="login.html">Logout</a>
+  </nav>
+
+  <hr>
+
+  <header>
+    <h1>Transaction History</h1>
+    <p>Manage, search, filter and sort all your transactions.</p>
+  </header>
+
+  <main>
+
+    <section>
+      <h2>All Transactions</h2>
+
+      <!-- TASK 4: Search Box -->
+      <label for="searchBox"><strong>Search:</strong></label>
+      <input type="text" id="searchBox" placeholder="Search by category or description...">
+
+      <br><br>
+
+      <!-- TASK 5: Filter by Type -->
+      <label for="filterType"><strong>Filter by Type:</strong></label>
+      <select id="filterType">
+        <option value="all">All</option>
+        <option value="income">Income</option>
+        <option value="expense">Expense</option>
+      </select>
+
+      &nbsp;&nbsp;&nbsp;
+
+      <!-- TASK 6: Sort Options -->
+      <label for="sortOption"><strong>Sort by:</strong></label>
+      <select id="sortOption">
+        <option value="date-desc">Date (Newest First)</option>
+        <option value="date-asc">Date (Oldest First)</option>
+        <option value="amount-desc">Amount (High to Low)</option>
+        <option value="amount-asc">Amount (Low to High)</option>
+      </select>
+
+      <br><br>
+
+      <!-- Transaction Table -->
+      <table border="1" cellpadding="8" cellspacing="0">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Date</th>
+            <th>Type</th>
+            <th>Category</th>
+            <th>Amount (PKR)</th>
+            <th>Description</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="transaction-tbody">
+          <!-- Rows loaded dynamically by JavaScript -->
+        </tbody>
+      </table>
+
+    </section>
+
+    <br>
+    <p><a href="add-transaction.html">+ Add New Transaction</a></p>
+
+  </main>
+
+  <hr>
+
+  <footer>
+    <p>&copy; 2025 Personal Expense Tracker. All rights reserved.</p>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

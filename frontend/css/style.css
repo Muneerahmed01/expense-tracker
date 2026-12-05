@@ -1,0 +1,377 @@
+/* ============================================
+   Personal Expense Tracker - style.css
+   Big Lab 2: CSS Styling
+   ============================================ */
+
+
+/* ============================================
+   TASK 2: Basic Page Styling
+   ============================================ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f0f2f5;
+  color: #333333;
+}
+
+h1, h2, h3 {
+  color: #2c3e50;
+}
+
+p {
+  color: #555555;
+  line-height: 1.6;
+}
+
+a {
+  text-decoration: none;
+  color: #2980b9;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+main {
+  max-width: 1100px;
+  margin: 30px auto;
+  padding: 0 20px;
+}
+
+/* ============================================
+   TASK 3: Navigation Bar Styling
+   ============================================ */
+
+nav {
+  background-color: #2c3e50;
+  padding: 12px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+nav a {
+  color: #ffffff;
+  text-decoration: none;
+  padding: 8px 15px;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+nav a:hover {
+  background-color: #2980b9;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+/* ============================================
+   HEADER
+   ============================================ */
+
+header {
+  background-color: #2980b9;
+  color: #ffffff;
+  text-align: center;
+  padding: 40px 20px;
+}
+
+header h1 {
+  color: #ffffff;
+  font-size: 32px;
+  margin-bottom: 10px;
+}
+
+header p {
+  color: #d6eaf8;
+  font-size: 16px;
+}
+
+header a {
+  color: #ffffff;
+  background-color: #2c3e50;
+  padding: 10px 20px;
+  border-radius: 5px;
+  display: inline-block;
+  margin: 5px;
+  font-weight: bold;
+}
+
+header a:hover {
+  background-color: #1a252f;
+  text-decoration: none;
+}
+
+/* ============================================
+   SECTIONS
+   ============================================ */
+
+section {
+  background-color: #ffffff;
+  padding: 25px;
+  margin-bottom: 20px;
+  border-radius: 8px;
+  border: 1px solid #dde1e7;
+}
+
+section h2 {
+  font-size: 20px;
+  margin-bottom: 15px;
+  border-bottom: 2px solid #2980b9;
+  padding-bottom: 8px;
+  color: #2c3e50;
+}
+
+section ul {
+  padding-left: 20px;
+}
+
+section ul li {
+  margin-bottom: 8px;
+  color: #555555;
+}
+
+/* ============================================
+   TASK 4: Form Styling
+   ============================================ */
+
+form {
+  background-color: #ffffff;
+  padding: 30px;
+  border-radius: 8px;
+  border: 1px solid #dde1e7;
+  max-width: 500px;
+  margin: 30px auto;
+}
+
+form label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 5px;
+  color: #2c3e50;
+  font-size: 14px;
+}
+
+form input[type="text"],
+form input[type="email"],
+form input[type="password"],
+form input[type="date"],
+form input[type="number"],
+form select,
+form textarea {
+  width: 100%;
+  padding: 10px 12px;
+  margin-bottom: 15px;
+  border: 1px solid #cccccc;
+  border-radius: 5px;
+  font-size: 14px;
+  font-family: Arial, sans-serif;
+  background-color: #f9f9f9;
+  color: #333333;
+}
+
+form input[type="text"]:focus,
+form input[type="email"]:focus,
+form input[type="password"]:focus,
+form input[type="date"]:focus,
+form input[type="number"]:focus,
+form select:focus,
+form textarea:focus {
+  border-color: #2980b9;
+  outline: none;
+  background-color: #ffffff;
+}
+
+form textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+/* Radio and Checkbox */
+form input[type="radio"],
+form input[type="checkbox"] {
+  width: auto;
+  margin-right: 6px;
+  margin-bottom: 0;
+}
+
+/* Buttons */
+button[type="submit"] {
+  background-color: #2980b9;
+  color: #ffffff;
+  padding: 11px 25px;
+  border: none;
+  border-radius: 5px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-right: 10px;
+}
+
+button[type="submit"]:hover {
+  background-color: #1f618d;
+}
+
+button[type="reset"] {
+  background-color: #aab7b8;
+  color: #ffffff;
+  padding: 11px 25px;
+  border: none;
+  border-radius: 5px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button[type="reset"]:hover {
+  background-color: #808b96;
+}
+
+/* ============================================
+   TASK 5: Dashboard Card Styling
+   ============================================ */
+
+.summary-div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+  margin-top: 15px;
+}
+
+article {
+  background-color: #ffffff;
+  border: 1px solid #dde1e7;
+  border-radius: 8px;
+  padding: 25px 30px;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  min-width: 200px;
+  flex: 1;
+}
+
+article h3 {
+  font-size: 15px;
+  color: #777777;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+article p {
+  font-size: 26px;
+  font-weight: bold;
+  color: #2c3e50;
+}
+
+/* Income card green top border */
+article:nth-child(1) {
+  border-top: 4px solid #27ae60;
+}
+
+article:nth-child(1) p {
+  color: #27ae60;
+}
+
+/* Expense card red top border */
+article:nth-child(2) {
+  border-top: 4px solid #e74c3c;
+}
+
+article:nth-child(2) p {
+  color: #e74c3c;
+}
+
+/* Balance card blue top border */
+article:nth-child(3) {
+  border-top: 4px solid #2980b9;
+}
+
+article:nth-child(3) p {
+  color: #2980b9;
+}
+
+/* ============================================
+   TASK 6: Table Styling
+   ============================================ */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+  background-color: #ffffff;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+thead {
+  background-color: #2c3e50;
+  color: #ffffff;
+}
+
+thead th {
+  padding: 13px 15px;
+  text-align: left;
+  font-size: 13px;
+  letter-spacing: 0.5px;
+}
+
+tbody tr {
+  border-bottom: 1px solid #e0e0e0;
+}
+
+tbody tr:nth-child(even) {
+  background-color: #f2f6fb;
+}
+
+tbody tr:hover {
+  background-color: #d6eaf8;
+}
+
+tbody td {
+  padding: 12px 15px;
+  font-size: 14px;
+  color: #444444;
+}
+
+/* ============================================
+   TASK 7: Footer Styling
+   ============================================ */
+
+footer {
+  background-color: #2c3e50;
+  color: #bdc3c7;
+  text-align: center;
+  padding: 20px;
+  margin-top: 40px;
+}
+
+footer p {
+  color: #bdc3c7;
+  font-size: 13px;
+  margin-bottom: 4px;
+}
+
+footer a {
+  color: #2980b9;
+}
+
+footer a:hover {
+  color: #85c1e9;
+}
+
+/* ============================================
+   HR Divider
+   ============================================ */
+
+hr {
+  border: none;
+  border-top: 1px solid #dde1e7;
+  margin: 20px 0;
+}

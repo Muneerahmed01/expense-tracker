@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dashboard - Personal Expense Tracker</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav>
+    <a href="index.html">Home</a> |
+    <a href="dashboard.html">Dashboard</a> |
+    <a href="add-transaction.html">Add Transaction</a> |
+    <a href="transactions.html">Transactions</a> |
+    <a href="login.html">Logout</a>
+  </nav>
+
+  <hr>
+
+  <header>
+    <h1>Dashboard</h1>
+    <p id="welcome-user">Welcome back!</p>
+  </header>
+
+  <main>
+
+    <!-- TASK 7 (Lab 3): Overall Summary Cards -->
+    <section>
+      <h2>Financial Summary (All Time)</h2>
+      <div class="summary-div">
+        <article>
+          <h3>Total Income</h3>
+          <p id="total-income">PKR 0.00</p>
+        </article>
+        <article>
+          <h3>Total Expenses</h3>
+          <p id="total-expenses">PKR 0.00</p>
+        </article>
+        <article>
+          <h3>Remaining Balance</h3>
+          <p id="remaining-balance">PKR 0.00</p>
+        </article>
+      </div>
+    </section>
+
+    <hr>
+
+    <!-- TASK 9 (Lab 4): Monthly Summary -->
+    <section>
+      <h2>Monthly Summary</h2>
+      <div id="monthly-summary">
+        <p>Loading...</p>
+      </div>
+    </section>
+
+    <hr>
+
+    <!-- TASK 7 (Lab 4): Category Statistics -->
+    <section>
+      <h2>Category Statistics (Expenses)</h2>
+      <div id="category-stats">
+        <p>Loading...</p>
+      </div>
+    </section>
+
+    <hr>
+
+    <!-- TASK 8 (Lab 4): Recent Transactions -->
+    <section>
+      <h2>Recent Transactions (Latest 5)</h2>
+      <div id="recent-transactions">
+        <p>Loading...</p>
+      </div>
+    </section>
+
+    <hr>
+
+    <!-- Quick Actions -->
+    <section>
+      <h2>Quick Actions</h2>
+      <p>
+        <a href="add-transaction.html">+ Add New Transaction</a> |
+        <a href="transactions.html">View All Transactions</a>
+      </p>
+    </section>
+
+  </main>
+
+  <hr>
+
+  <footer>
+    <p>&copy; 2025 Personal Expense Tracker. All rights reserved.</p>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
